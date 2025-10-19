@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>🔑 管理者ダッシュボード</h2>
+    <p>全部員のランニング記録を確認できます。部員の個人情報保護のため、**サーバー主のみ閲覧可能**です。</p>
+
+    <hr>
+    
+    <h3>🟢 部員別 最新アップロード状況</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>部員番号</th>
+                <th>最新アップロード日時</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for username, latest_date in user_latest_uploads.items() %}
+            <tr>
+                <td>{{ username }}</td>
+                <td>
+                    {% if latest_date != '---' %}
+                        {{ latest_date.strftime('%Y年%m月%d日 %H:%M:%S') }}
+                    {% else %}
+                        {{ latest_date }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr style="margin-top: 30px; margin-bottom: 20px;">
+
+    <h3>📁 全アップロード記録</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>部員番号</th>
+                <th>アップロード日時</th>
+                <th>ファイル名</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in all_records %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.user.username }}</td>
+                <td>{{ record.upload_date.strftime('%Y/%m/%d %H:%M') }}</td>
+                <td>{{ record.filename }}</td>
+                <td>
+                    <a href="{{ url_for('uploaded_file', filename=record.filename) }}" target="_blank">画像表示</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

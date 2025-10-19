@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>ログイン</h2>
+    <p>部員番号を打ち込んで、ランニング記録のアップロードを始めましょう。</p>
+    <form method="POST" action="{{ url_for('login') }}">
+        <label for="username">部員番号:</label>
+        <input type="text" id="username" name="username" required>
+        
+        <label for="password">パスワード:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <input type="submit" value="ログイン">
+    </form>
+
+    <p style="margin-top: 20px; font-size: 0.9em;">
+        * テスト用の部員番号は「1, 2, 3, 4, 5」で、パスワードは「1, 2, 3, 4, 5」です。<br>
+        * 管理者IDは「server_admin」、パスワードは「very_secure_password」です。
+    </p>
+{% endblock %}

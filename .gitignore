@@ -1,0 +1,13 @@
+# Python環境のファイル
+__pycache__/
+*.pyc
+*.log
+
+# 環境固有のファイル
+.env
+venv/
+
+# Renderにアップロードしてはいけないファイル
+instance/
+uploads/
+*.db

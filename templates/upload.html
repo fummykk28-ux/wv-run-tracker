@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>ランニング記録 アップロード</h2>
+    <p>ナイキランの記録画面のスクリーンショット（画像ファイル）をアップロードしてください。</p>
+    
+    <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+        <label for="file">記録写真 (PNG, JPG, GIF):</label>
+        <input type="file" id="file" name="file" accept="image/png, image/jpeg, image/gif" required>
+        
+        <input type="submit" value="アップロード">
+    </form>
+
+    <hr style="margin-top: 30px; margin-bottom: 20px;">
+
+    <h3>📤 過去のアップロード記録 (最新5件)</h3>
+    {% if user_records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>日時</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in user_records %}
+                <tr>
+                    <td>{{ record.upload_date.strftime('%Y年%m月%d日 %H:%M') }}</td>
+                    <td><a href="{{ url_for('uploaded_file', filename=record.filename) }}" target="_blank">画像を見る</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>まだアップロード記録がありません。</p>
+    {% endif %}
+{% endblock %}

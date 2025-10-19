@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>ようこそ！ワンダーフォーゲル部 ランニング記録システムへ</h2>
+    <p>このシステムは、ナイキランの記録写真の提出を効率化するために作成されました。</p>
+    {% if current_user.is_authenticated %}
+        {% if current_user.is_admin %}
+            <p>管理者としてログイン中です。すべての部員の記録を確認できます。</p>
+            <p><a href="{{ url_for('admin_dashboard') }}">管理者ダッシュボードへ</a></p>
+        {% else %}
+            <p>部員としてログイン中です。ランニングの記録写真をアップロードしてください。</p>
+            <p><a href="{{ url_for('upload_file') }}">記録アップロードへ</a></p>
+        {% endif %}
+    {% else %}
+        <p>部員番号を打ち込んで、ログインしてください。</p>
+        <p><a href="{{ url_for('login') }}">ログイン画面へ</a></p>
+    {% endif %}
+{% endblock %}
